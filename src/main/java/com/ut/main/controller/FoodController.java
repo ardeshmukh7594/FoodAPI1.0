@@ -1,0 +1,40 @@
+package com.ut.main.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ut.main.entity.Food;
+import com.ut.main.service.FoodService;
+
+
+
+@RestController
+@RequestMapping("/food")
+public class FoodController 
+{
+	@Autowired
+	private FoodService foodService;
+	
+	@GetMapping
+	public ResponseEntity<List<Food>> getAll() 
+	{
+		return new ResponseEntity<List<Food>>(foodService.getAllFood(), HttpStatus.OK);
+	}	
+	
+	@PostMapping("/add")
+	public ResponseEntity<String> addFood(@RequestBody Food food) 
+	{
+		return new ResponseEntity<String>(foodService.addFood(food), HttpStatus.CREATED);
+	}
+	
+	
+	
+}
